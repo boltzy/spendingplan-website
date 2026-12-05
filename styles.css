@@ -154,3 +154,10 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 .tour-media{position:relative}.tour-play{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:14px;white-space:nowrap;padding:16px 24px;border:1px solid var(--blue);border-radius:999px;background:#233d56f5;box-shadow:0 8px 32px #0009;color:white;font-size:17px;font-weight:700;cursor:pointer}.tour-play[hidden]{display:none}.tour-play:hover{background:#385b7b}.tour-play small{color:#d2dade;font-size:13px;font-weight:500}@media(max-width:650px){.tour-play{padding:12px 17px;gap:10px;font-size:14px}}
+
+
+/* UK App Store availability */
+.store-listing{display:flex;align-items:center;flex-wrap:wrap;gap:12px 16px;margin:16px 0;}
+.store-badge{display:inline-flex;flex:none;border-radius:8px;}
+.store-badge img{display:block;width:144px;height:48px;}
+.store-listing p{margin:0;color:var(--muted);font-size:.875rem;line-height:1.45;}
