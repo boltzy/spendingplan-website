@@ -1,23 +1,41 @@
-const button = document.getElementById('topup');
-const weeks = [2, 3, 4].map(number => document.getElementById(`week${number}`));
-const extra = document.getElementById('week1-extra');
-const status = document.getElementById('example-status');
-const choices = document.querySelectorAll('input[name="topup-source"]');
-let active = false;
-function render() {
-  const spread = document.querySelector('input[name="topup-source"]:checked').value === 'spread';
-  const amounts = active ? (spread ? [184, 184, 182] : [200, 200, 150]) : [200, 200, 200];
-  weeks.forEach((week, index) => {
-    const changed = amounts[index] !== 200;
-    week.classList.toggle('changed-amount', changed);
-    week.innerHTML = changed ? `<span class="previous-amount">was £200</span> £${amounts[index]}` : '£200';
-  });
-  extra.textContent = active ? '+ £50 top-up' : '';
-  button.innerHTML = active ? 'Reset example <span aria-hidden="true">↺</span>' : 'Bring £50 forward <span aria-hidden="true">→</span>';
-  status.textContent = active ? `After top-up: £550 remains in Future Weeks; Buffer stays £200. ${spread ? 'The reduction is spread across three weeks.' : 'The reduction comes from Week 4.'}` : 'Before top-up: £600 remains in Future Weeks.';
+// Illustrative equal-week spread. The final period absorbs the whole-pound remainder.
+const topUpSlider = document.getElementById('example-slider');
+if (topUpSlider) {
+  const format = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP', maximumFractionDigits: 0 });
+  const money = amount => format.format(amount);
+  const byId = id => document.getElementById(id);
+  const weeks = [1, 2, 3, 4].map(n => byId('example-week' + n));
+  let announcement;
+  function renderTopUp(announce = true) {
+    const amount = topUpSlider.valueAsNumber;
+    const reduction = Math.floor(amount / 3);
+    const revised = [300 + amount, 300 - reduction, 300 - reduction, 300 - (amount - 2 * reduction)];
+    const balance = revised[0] - 220;
+    const future = revised.slice(1).reduce((a, b) => a + b, 0);
+    topUpSlider.setAttribute('aria-valuetext', money(amount));
+    byId('example-topup').textContent = money(amount);
+    byId('example-balance').textContent = money(balance);
+    byId('example-balance-caption').textContent = amount ? 'Spendable balance after the transfer' : 'Current spendable balance';
+    byId('example-status').textContent = (amount ? money(amount) + ' more now. ' : '') + money(future) + ' stays in Future Weeks. The £100 Buffer stays separate.';
+    weeks.forEach((cell, index) => {
+      cell.textContent = money(revised[index]);
+      cell.classList.toggle('allocation-up', revised[index] > 300);
+      cell.classList.toggle('allocation-down', revised[index] < 300);
+    });
+    window.clearTimeout(announcement);
+    if (announce) {
+      announcement = window.setTimeout(() => {
+        byId('example-announcement').textContent = 'Spendable balance ' + money(balance) + '. Weeks 2, 3 and 4: ' + revised.slice(1).map(money).join(', ') + '. Buffer £100. Cycle total £1,300.';
+      }, 200);
+    }
+  }
+  const setTopUp = amount => { topUpSlider.value = amount; renderTopUp(); };
+  topUpSlider.addEventListener('input', () => renderTopUp());
+  byId('example-try-90').addEventListener('click', () => setTopUp(90));
+  byId('example-reset').addEventListener('click', () => setTopUp(0));
+  renderTopUp(false);
+  byId('example-interactive').hidden = false;
 }
-button.addEventListener('click', () => { active = !active; render(); });
-choices.forEach(choice => choice.addEventListener('change', render));
 
 const wizardPages = Array.from(document.querySelectorAll('[data-wizard-page]'));
 const wizardBack = document.getElementById('wizard-back');
