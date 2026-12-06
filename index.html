@@ -9,8 +9,8 @@
   <meta property="og:type" content="website">
   <title>Spending Plan: Weekly Money</title>
   <link rel="icon" href="assets/app-icon.png">
-  <link rel="stylesheet" href="styles.css?v=weekly-balance-2">
-  <script src="script.js?v=weekly-balance-1" defer></script>
+  <link rel="stylesheet" href="styles.css?v=mobile-topup-1">
+  <script src="script.js?v=mobile-topup-1" defer></script>
 </head>
 <body>
 <svg class="glyph-library" aria-hidden="true" focusable="false">
@@ -139,6 +139,15 @@
         <p class="example-countdown">3 days until the next weekly release</p>
       </div>
       <div id="example-interactive" hidden>
+        <div class="example-phone-results">
+          <dl>
+            <div><dt>Spendable</dt><dd id="example-phone-now">£80</dd></div>
+            <div><dt>Week 2</dt><dd id="example-phone-week2">£300</dd></div>
+            <div><dt>Week 3</dt><dd id="example-phone-week3">£300</dd></div>
+            <div><dt>Week 4</dt><dd id="example-phone-week4">£300</dd></div>
+          </dl>
+          <p><span id="example-phone-caption">Now</span> · 3 days to next release</p>
+        </div>
         <div class="slider-heading"><label for="example-slider">Bring forward from Future Weeks</label><span id="example-topup">£0</span></div>
         <input id="example-slider" type="range" min="0" max="300" step="1" value="0" aria-valuetext="£0" aria-describedby="example-slider-help">
         <div class="slider-scale" aria-hidden="true"><span>£0</span><span>£300</span></div>
@@ -149,7 +158,8 @@
       <p class="sr-only" role="status" aria-atomic="true" id="example-announcement"></p>
       <noscript><p class="example-foot">If you bring £90 forward, your bank balance would rise to £170 and each later week would fall to £270. The £100 Buffer and £1,300 total would not change.</p></noscript>
     </div>
-    <div class="schedule example-schedule">
+    <details class="schedule example-schedule" id="example-breakdown" open>
+      <summary>See original and revised plan</summary>
       <table>
         <caption>Illustrative four-week plan</caption>
         <thead><tr><th scope="col">Allocation</th><th scope="col">Original</th><th scope="col">Revised</th></tr></thead>
@@ -163,7 +173,7 @@
         <tfoot><tr><th scope="row">Cycle total</th><td>£1,300</td><td>£1,300</td></tr></tfoot>
       </table>
       <p class="example-foot">The total includes the £220 already spent. Bringing money forward changes when you can spend it, not how much you have.</p>
-    </div>
+    </details>
   </div>
   <p class="fineprint">Illustration only. This spreads the top-up across three equal weeks and leaves the Buffer untouched. Releases are in whole pounds; the final week absorbs any rounding remainder. The balance only changes once you make the transfer in your bank. Spending Plan works out the amounts; it doesn’t move money.</p>
 </section>

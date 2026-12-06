@@ -5,6 +5,11 @@ if (topUpSlider) {
   const money = amount => format.format(amount);
   const byId = id => document.getElementById(id);
   const weeks = [1, 2, 3, 4].map(n => byId('example-week' + n));
+  const phoneWidths = window.matchMedia('(max-width: 740px)');
+  const breakdown = byId('example-breakdown');
+  const syncBreakdown = () => { breakdown.open = !phoneWidths.matches; };
+  syncBreakdown();
+  phoneWidths.addEventListener('change', syncBreakdown);
   let announcement;
   function renderTopUp(announce = true) {
     const amount = topUpSlider.valueAsNumber;
@@ -15,6 +20,9 @@ if (topUpSlider) {
     topUpSlider.setAttribute('aria-valuetext', money(amount));
     byId('example-topup').textContent = money(amount);
     byId('example-balance').textContent = money(balance);
+    byId('example-phone-now').textContent = money(balance);
+    byId('example-phone-caption').textContent = amount ? 'After the bank transfer' : 'Now';
+    [2, 3, 4].forEach(n => { byId('example-phone-week' + n).textContent = money(revised[n - 1]); });
     byId('example-balance-caption').textContent = amount ? 'Spendable balance after the transfer' : 'Current spendable balance';
     byId('example-status').textContent = (amount ? money(amount) + ' more now. ' : '') + money(future) + ' stays in Future Weeks. The £100 Buffer stays separate.';
     weeks.forEach((cell, index) => {
@@ -35,6 +43,7 @@ if (topUpSlider) {
   byId('example-reset').addEventListener('click', () => setTopUp(0));
   renderTopUp(false);
   byId('example-interactive').hidden = false;
+  byId('example').classList.add('example-ready');
 }
 
 const wizardPages = Array.from(document.querySelectorAll('[data-wizard-page]'));
